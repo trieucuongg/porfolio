@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Portfolio CMS</title>
+    <link rel="stylesheet" href="/src/css/variables.css">
+    <link rel="stylesheet" href="/src/css/base.css">
+    <link rel="stylesheet" href="/src/css/layout.css">
+    <style>
+        .admin-container { max-width: 800px; margin: 40px auto; padding: 20px; background: var(--surface); border: 1px solid var(--outline-variant); border-radius: 8px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group textarea { width: 100%; padding: 8px; border: 1px solid var(--outline); border-radius: 4px; }
+        .btn { background: var(--secondary); color: var(--on-secondary); padding: 10px 15px; border: none; cursor: pointer; border-radius: 4px; }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="admin-container" id="login-section">
+        <h2>Đăng nhập Admin</h2>
+        <div class="form-group">
+            <label>Mật khẩu</label>
+            <input type="password" id="password" />
+        </div>
+        <button class="btn" id="btn-login">Đăng nhập</button>
+        <p id="login-error" style="color: var(--error); margin-top: 10px;"></p>
+    </div>
+
+    <div class="admin-container" id="dashboard-section" style="display: none;">
+        <h2>Bảng điều khiển</h2>
+        <p>Tính năng thêm/sửa/xóa đang được phát triển. Sử dụng api.js `postData` để giao tiếp với GAS.</p>
+        <button class="btn" id="btn-logout" style="background: var(--error);">Đăng xuất</button>
+    </div>
+
+    <script type="module">
+        import { postData } from '/src/js/api.js';
+
+        const btnLogin = document.getElementById('btn-login');
+        const loginSection = document.getElementById('login-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+
+        btnLogin.addEventListener('click', async () => {
+            const password = document.getElementById('password').value;
+            const res = await postData({ action: 'login', password });
+            if(res.success) {
+                sessionStorage.setItem('admin_token', res.token);
+                loginSection.style.display = 'none';
+                dashboardSection.style.display = 'block';
+            } else {
+                document.getElementById('login-error').innerText = res.error;
+            }
+        });
+
+        document.getElementById('btn-logout').addEventListener('click', () => {
+            sessionStorage.removeItem('admin_token');
+            location.reload();
+        });
+
+        // Check if already logged in
+        if (sessionStorage.getItem('admin_token')) {
+            loginSection.style.display = 'none';
+            dashboardSection.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

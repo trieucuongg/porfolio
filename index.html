@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Việt Triều Cương - Điều Phối Viên Sản Xuất</title>
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="/src/css/variables.css">
+    <link rel="stylesheet" href="/src/css/base.css">
+    <link rel="stylesheet" href="/src/css/layout.css">
+    <link rel="stylesheet" href="/src/css/components.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar__inner">
+            <a class="navbar__brand" href="/">NVTC</a>
+            <div class="navbar__nav">
+                <a class="navbar__link" href="/">Trang chủ</a>
+                <a class="navbar__link" href="/portfolio.html">Dự án / Kỹ năng</a>
+                <a class="navbar__link" href="/blog.html">Blog</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="flex-grow: 1;">
+        <!-- Hero Section -->
+        <section class="hero container">
+            <div class="hero__grid">
+                <div class="hero__content">
+                    <div class="thin-border-b" style="width: 4rem; margin-bottom: var(--stack-md);"></div>
+                    <h1 class="hero__title" id="hero-name">Nguyễn Viết<br/>Triều Cường</h1>
+                    <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: var(--stack-md);">
+                        <span style="width: 2rem; height: 1px; background-color: var(--secondary);"></span>
+                        <h2 class="hero__subtitle" id="hero-role">Production Coordinator tại Colgate-Palmolive Việt Nam</h2>
+                    </div>
+                    <p class="hero__desc" id="hero-desc">Điều phối sự chính xác trong sản xuất với hơn 4 năm kinh nghiệm trong giám sát sản xuất và cải tiến liên tục. Đảm bảo vận hành liền mạch và quy trình làm việc bài bản.</p>
+                    <div>
+                        <a href="/portfolio.html" class="btn btn--primary">Xem Hồ Sơ</a>
+                    </div>
+                </div>
+                <div class="hero__image-wrapper">
+                    <div class="hero__image-container thin-border">
+                        <img id="hero-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDycQCx2cxSIuktYqK6L7YI3gbUbsIJ7c2rO1j905tXs4bdbqZCusx20viuKF_NmFNInXCMg9J2SwRIIVJyNyL6iUtnJkYQvoQVLO8gfsoTOUnmoYdq8AOn8kKk6dqV2bhvMbRyXyd2IKTkwVS2Z-bHrdcxxY4tEs8qCOj2gcRsiQSDDs6znOXkrhs7uUwikL4WEn-qj-Bcv7NMYvMc2Ab2yYb20BLesVD-yOcmo8Vw3hBTXtfQMXC8YjDqX-KRJqVMlDRl0ib8wnex" alt="Portrait" class="hero__image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status Bar -->
+        <div class="info-bar">
+            <div class="container info-bar__grid">
+                <div class="info-item">
+                    <span class="info-item__label">Vị trí hiện tại</span>
+                    <span class="info-item__value" id="status-role">Production Coordinator</span>
+                </div>
+                <div class="info-item info-item--border">
+                    <span class="info-item__label">Công ty</span>
+                    <span class="info-item__value" id="status-company">Colgate-Palmolive</span>
+                </div>
+                <div class="info-item info-item--border">
+                    <span class="info-item__label">Địa điểm</span>
+                    <span class="info-item__value" id="status-location">Việt Nam</span>
+                </div>
+                <div class="info-item info-item--border">
+                    <span class="info-item__label">Chuyên môn</span>
+                    <span class="info-item__value" id="status-skills">Tối ưu hóa quy trình, Lean Six Sigma</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span class="navbar__brand">NVTC</span>
+                <span style="width: 1px; height: 1rem; background-color: rgba(120, 119, 110, 0.2);"></span>
+                <p style="font-size: 14px; color: var(--on-surface-variant);">© 2024 Nguyễn Viết Triều Cường.</p>
+            </div>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="#" style="font-size: 14px; color: var(--secondary); font-weight: bold;">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JS -->
+    <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
